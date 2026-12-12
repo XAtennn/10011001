@@ -29,7 +29,7 @@ export function Header() {
     <Link className="site-brand" href="/">SDF<span>.</span></Link>
     <nav aria-label="เมนูหลัก"><Link href="/">หน้าแรก</Link><Link href="/dormitories">ค้นหาหอพัก</Link><Link href="/map">แผนที่</Link><Link href="/compare">เปรียบเทียบ</Link><Link href="/reviews">รีวิว</Link></nav>
     <div className="site-actions">
-      {user?<><Link className="nav-secondary" href="/favorites">♡ รายการโปรด</Link>{(profile?.role==="owner"||profile?.role==="admin")&&<Link className="nav-secondary" href="/owner">จัดการหอพัก</Link>}
+      {user?<><Link className="nav-secondary" href="/favorites">♡ รายการโปรด</Link>{profile?.role==="admin"&&<Link className="nav-secondary" href="/admin">จัดการสมาชิก</Link>}{(profile?.role==="owner"||profile?.role==="admin")&&<Link className="nav-secondary" href="/owner">จัดการหอพัก</Link>}
         <Link className="nav-account" href="/profile"><span className="nav-avatar">{label.trim().charAt(0).toUpperCase()}</span><span className="nav-account-stack"><span className="nav-account-label">{label}</span><small>{roleLabel}</small></span><span>⌄</span></Link>
       </>:<Link className="nav-login" href="/login">เข้าสู่ระบบ <span>↗</span></Link>}
     </div>
