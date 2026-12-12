@@ -29,7 +29,8 @@ export default function Login() {
           options: { data: { full_name: fullName.trim(), username: username.trim() || null, phone: phone.trim() || null }, emailRedirectTo: `${window.location.origin}/login?verified=1` }
         });
         if (authError) throw authError;
-        if (data.session) { await db.from("user_activity").insert({ user_id: data.user!.id, event_type: "login", metadata: { source: "signup" } }); window.location.assign("/"); return; }\n        setMessage("สมัครสมาชิกสำเร็จแล้ว กรุณาเปิดอีเมลเพื่อยืนยันบัญชีก่อนเข้าสู่ระบบ");
+        if (data.session) { await db.from("user_activity").insert({ user_id: data.user!.id, event_type: "login", metadata: { source: "signup" } }); window.location.assign("/"); return; }
+        setMessage("สมัครสมาชิกสำเร็จแล้ว กรุณาเปิดอีเมลเพื่อยืนยันบัญชีก่อนเข้าสู่ระบบ");
       } else if (mode === "reset") {
         const { error: authError } = await db.auth.resetPasswordForEmail(email.trim().toLowerCase(), { redirectTo: `${window.location.origin}/profile` });
         if (authError) throw authError;
