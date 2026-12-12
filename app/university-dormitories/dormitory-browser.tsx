@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { SemesterCostCalculator } from "./semester-cost-calculator";
 
 type PriceOption = { occupancy?: string; room_type?: string; price: number };
 export type UniversityDorm = {
@@ -63,6 +64,7 @@ export function DormitoryBrowser({ dormitories }: { dormitories: UniversityDorm[
         {dorm.price_options?.length>0&&<details className="university-dorm-prices"><summary>ดูอัตราค่าห้องตามจำนวนผู้พัก</summary><ul>{dorm.price_options.map((option,index)=><li key={index}><span>{option.room_type?option.room_type+" · ":""}{option.occupancy??"ราคา"}</span><strong>฿{money(option.price)} / คน / เทอม</strong></li>)}</ul></details>}
         <a className="university-dorm-source" href={dorm.source_url} target="_blank" rel="noreferrer">ตรวจสอบข้อมูลจากเว็บไซต์มหาวิทยาลัย ↗</a>
       </article>)}</div>}
+    <SemesterCostCalculator dormitories={dormitories} />
     <aside className="university-dorm-contact"><div><small>OFFICIAL CONTACT</small><h2>สอบถามงานหอพักนิสิต มมส.</h2><p>พื้นที่ขามเรียง: 043-754418, 043-754305</p><p>พื้นที่ในเมือง: 043-970695</p><p>ช่องทางติดต่ออื่น ๆ ตรวจสอบได้จากเว็บไซต์ทางการ</p></div><a className="cta" href="https://dorm.msu.ac.th/" target="_blank" rel="noreferrer">เว็บไซต์งานหอพัก ↗</a></aside>
     <style>{`
       .university-dorms-wrap{padding:0 0 64px}.university-dorms-note{padding:22px 24px;margin:0 0 24px;background:#f3f6f2;border:1px solid #dfe8df;border-radius:16px}
@@ -80,6 +82,30 @@ export function DormitoryBrowser({ dormitories }: { dormitories: UniversityDorm[
       .university-dorm-contact small{font-size:11px;letter-spacing:.12em;color:#b9d4c1}.university-dorm-contact h2{font-size:21px;margin:8px 0}.university-dorm-contact p{font-size:13px;margin:4px 0;color:#d8e6dc}.university-dorm-contact .cta{background:#fff;color:#183f2b;white-space:nowrap}
       .university-dorms-empty{padding:36px;text-align:center;color:#68756c}.university-dorms-empty p{color:#718075}.university-dorms-empty .dorm-reset{margin-top:8px}
       @media(max-width:640px){.university-dorm-contact{align-items:flex-start;flex-direction:column}.university-dorms-note{padding:18px}.dorm-filter-panel{padding:16px}.dorm-filter-heading{align-items:flex-start}.dorm-filter-result{flex-direction:column;gap:4px}}
+
+      .semester-calculator{margin:34px 0;padding:26px;border:1px solid #e1e8e1;border-radius:18px;background:#f8faf7;color:#24372a}
+      .semester-calc-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}
+      .semester-calc-heading small,.semester-calc-summary>small{font-size:10px;letter-spacing:.13em;color:#64806b;font-weight:700}
+      .semester-calc-heading h2{font-size:23px;margin:7px 0}.semester-calc-heading p{font-size:12px;color:#68756c;line-height:1.7;margin:0}
+      .semester-calc-tag{font-size:11px;padding:7px 11px;border-radius:20px;background:#e8f1e9;color:#28583a;white-space:nowrap}
+      .semester-calc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:22px;align-items:start}
+      .semester-calc-inputs{padding:20px;border:1px solid #e5ebe5;border-radius:13px;background:#fff}
+      .semester-calc-field{display:flex;flex-direction:column;gap:7px;font-size:12px;color:#526056}
+      .semester-calc-field input,.semester-calc-field select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #dce4dc;border-radius:8px;background:#fff;color:#24372a;font:inherit}
+      .semester-calc-inputs>.semester-calc-field{margin-bottom:13px}
+      .semester-calc-subtitle{font-size:12px;font-weight:700;color:#315f43;margin:19px 0 11px;padding-top:14px;border-top:1px solid #edf0ed}
+      .semester-calc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      .semester-calc-hint{font-size:11px;line-height:1.7;color:#7a857d;background:#f5f8f5;padding:11px;border-radius:8px;margin:18px 0 0}
+      .semester-calc-summary{background:#183f2b;color:#fff;border-radius:14px;padding:22px}
+      .semester-calc-summary>small{color:#b9d4c1}.semester-calc-total{font-size:36px;font-weight:800;letter-spacing:-1px;margin:8px 0 0}
+      .semester-calc-caption{font-size:11px;color:#c9d9ce}.semester-calc-lines{margin-top:18px;border-top:1px solid #ffffff25}
+      .semester-calc-lines>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #ffffff20;font-size:11px;color:#e0eae3}
+      .semester-calc-lines strong{white-space:nowrap;color:#fff}.semester-calc-lines .semester-calc-deposit{color:#d8d0a0}
+      .semester-calc-result{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff25;font-size:11px;color:#dce8df}
+      .semester-calc-result strong{font-size:16px;color:#fff;white-space:nowrap}.semester-calc-average{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding:12px;background:#ffffff14;border-radius:8px;font-size:11px}
+      .semester-calc-average strong{font-size:15px;white-space:nowrap}.semester-calc-summary>p{font-size:9px;line-height:1.6;color:#c4d5c9;margin:12px 0 0}
+      @media(max-width:760px){.semester-calc-grid{grid-template-columns:1fr}.semester-calculator{padding:17px}.semester-calc-heading{flex-direction:column}.semester-calc-total{font-size:32px}}
+      @media(max-width:420px){.semester-calc-two{grid-template-columns:1fr}.semester-calc-lines>div,.semester-calc-result{font-size:10px}.semester-calc-result strong{font-size:14px}}
     `}</style>
   </section>;
 }
