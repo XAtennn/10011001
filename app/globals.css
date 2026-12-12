@@ -48,3 +48,7 @@
 .profile-shortcuts a{border:1px solid #e8e8e2;border-radius:8px;padding:16px;font-size:12px;transition:border-color .18s,transform .18s}
 .profile-shortcuts a:hover{border-color:#d6bd36;transform:translateY(-2px)}.profile-shortcuts span{float:right}
 @media(max-width:760px){.site-header{gap:8px}.site-actions{gap:5px}.site-actions .nav-secondary{display:none}.site-actions .nav-login{padding:10px 12px}.profile-layout{grid-template-columns:1fr}.profile-shortcuts{grid-template-columns:1fr}.nav-account-label{max-width:75px}}
+
+.nav-account-stack{display:grid;gap:1px;text-align:left;min-width:0}.nav-account-stack small{font-size:9px;color:#777;font-weight:500}.nav-account-label{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-activity{margin-top:16px}.profile-activity ul{list-style:none;padding:0;margin:14px 0 0}.profile-activity li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #eee;font-size:12px}.profile-activity time{color:#85877f;font-size:10px;white-space:nowrap}
+@media(max-width:760px){.nav-account-stack small{display:none}.nav-account-label{max-width:75px}.profile-activity li{align-items:flex-start;flex-direction:column;gap:4px}}
