@@ -27,7 +27,7 @@ export function Header() {
   const roleLabel=profile?.role==="admin"?"ผู้ดูแลระบบ":profile?.role==="owner"?"เจ้าของหอพัก":"ผู้เช่า";
   return <header className="site-header">
     <Link className="site-brand" href="/">SDF<span>.</span></Link>
-    <nav aria-label="เมนูหลัก"><Link href="/">หน้าแรก</Link><Link href="/dormitories">ค้นหาหอพัก</Link><Link href="/map">แผนที่</Link><Link href="/compare">เปรียบเทียบ</Link><Link href="/reviews">รีวิว</Link></nav>
+    <nav aria-label="เมนูหลัก"><Link href="/">หน้าแรก</Link><Link href="/dormitories">หอพักเอกชน</Link><Link href="/university-dormitories">หอใน มมส.</Link><Link href="/map">แผนที่</Link><Link href="/compare">เปรียบเทียบ</Link><Link href="/reviews">รีวิว</Link></nav>
     <div className="site-actions">
       {user?<><Link className="nav-secondary" href="/favorites">♡ รายการโปรด</Link>{profile?.role==="admin"&&<Link className="nav-secondary" href="/admin">จัดการสมาชิก</Link>}{(profile?.role==="owner"||profile?.role==="admin")&&<Link className="nav-secondary" href="/owner">จัดการหอพัก</Link>}
         <Link className="nav-account" href="/profile"><span className="nav-avatar">{label.trim().charAt(0).toUpperCase()}</span><span className="nav-account-stack"><span className="nav-account-label">{label}</span><small>{roleLabel}</small></span><span>⌄</span></Link>
