@@ -9,7 +9,7 @@ export default function DormitorySearch(){
  const [keyword,setKeyword]=useState("");const [min,setMin]=useState("");const [max,setMax]=useState("");const [amenities,setAmenities]=useState<string[]>([]);const [sort,setSort]=useState("price");const [items,setItems]=useState<Dormitory[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [page,setPage]=useState(0);const pageSize=12;
  const load=useCallback(async()=>{setLoading(true);setError("");const db=getSupabase();if(!db){setItems([]);setError("ยังไม่ได้ตั้งค่าการเชื่อมต่อฐานข้อมูล");setLoading(false);return;}
  let query=db.from("dormitories").select("id,name,description,address,area,monthly_price,distance_km,phone,image_url,amenities,room_type,latitude,longitude",{count:"exact"}).eq("status","published");
- const term=keyword.trim();if(term)query=query.or("name.ilike.%"+term+"%,address.ilike.%"+term+"%,area.ilike.%"+term+"%");
+ const term=keyword.trim().replace(/[(),.]/g," ");if(term)query=query.or("name.ilike.%"+term+"%,address.ilike.%"+term+"%,area.ilike.%"+term+"%");
  if(min.trim()&&Number.isFinite(Number(min)))query=query.gte("monthly_price",Number(min));
  if(max.trim()&&Number.isFinite(Number(max)))query=query.lte("monthly_price",Number(max));
  if(amenities.length)query=query.contains("amenities",amenities);
