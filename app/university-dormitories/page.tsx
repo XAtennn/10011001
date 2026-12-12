@@ -33,7 +33,7 @@ export default async function UniversityDormitoriesPage() {
           <a className="university-dorm-source" href={dorm.source_url} target="_blank" rel="noreferrer">ตรวจสอบข้อมูลจากเว็บไซต์มหาวิทยาลัย ↗</a>
         </article>)}
       </div>}
-      <aside className="university-dorm-contact"><div><small>OFFICIAL CONTACT</small><h2>สอบถามงานหอพักนิสิต มมส.</h2><p>พื้นที่ขามเรียง: 043-754418, 043-754305</p><p>พื้นที่ในเมือง: 043-970695</p><p>อีเมล: dormitory@msu.ac.th</p></div><a className="cta" href="https://dorm.msu.ac.th/" target="_blank" rel="noreferrer">เว็บไซต์งานหอพัก ↗</a></aside>
+      <aside className="university-dorm-contact"><div><small>OFFICIAL CONTACT</small><h2>สอบถามงานหอพักนิสิต มมส.</h2><p>พื้นที่ขามเรียง: 043-754418, 043-754305</p><p>พื้นที่ในเมือง: 043-970695</p><p>ช่องทางติดต่ออื่น ๆ ตรวจสอบได้จากเว็บไซต์ทางการ</p></div><a className="cta" href="https://dorm.msu.ac.th/" target="_blank" rel="noreferrer">เว็บไซต์งานหอพัก ↗</a></aside>
     </section>
     <style>{`
       .university-dorms-wrap{padding:0 0 64px}.university-dorms-note{padding:22px 24px;margin:0 0 24px;background:#f3f6f2;border:1px solid #dfe8df;border-radius:16px}
