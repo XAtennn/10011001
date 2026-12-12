@@ -16,6 +16,8 @@ export default function DormitorySearch(){
  if(sort==="price")query=query.order("monthly_price",{ascending:true});else if(sort==="price_desc")query=query.order("monthly_price",{ascending:false});else if(sort==="distance")query=query.order("distance_km",{ascending:true,nullsFirst:false});else query=query.order("created_at",{ascending:false});
  const {data,error:queryError}=await query.range(page*pageSize,(page+1)*pageSize-1);
  if(queryError){setError("ไม่สามารถโหลดข้อมูลหอพักได้: "+queryError.message);setItems([]);}else setItems((data??[]) as Dormitory[]);
+ const hasSearch=keyword.trim().length>=3||!!min||!!max||amenities.length>0;
+ if(!queryError&&hasSearch){const {data:{user}}=await db.auth.getUser();if(user)await db.from("user_activity").insert({user_id:user.id,event_type:"search_performed",metadata:{keyword:keyword.trim().slice(0,80),min_price:min||null,max_price:max||null,amenities,sort}});}
  setLoading(false);
  },[keyword,min,max,amenities,sort,page]);
  useEffect(()=>{void load();},[load]);
