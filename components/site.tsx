@@ -3,47 +3,35 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSupabase } from "@/lib/supabase";
 
-type Profile = { full_name: string | null; username: string | null };
-
+type Profile = { full_name:string|null; username:string|null; role:"tenant"|"owner"|"admin"; account_status:"active"|"suspended" };
 export function Header() {
-  const [user, setUser] = useState<{ email?: string; id: string } | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
-  useEffect(() => {
-    const db = getSupabase();
-    if (!db) return;
-    let alive = true;
-    const load = async () => {
-      const { data } = await db.auth.getUser();
-      if (!alive) return;
-      setUser(data.user ? { id: data.user.id, email: data.user.email } : null);
-      if (data.user) {
-        const { data: p } = await db.from("profiles").select("full_name,username").eq("id", data.user.id).maybeSingle();
-        if (alive) setProfile(p);
-      } else setProfile(null);
+  const [user,setUser]=useState<{email?:string;id:string}|null>(null);
+  const [profile,setProfile]=useState<Profile|null>(null);
+  useEffect(()=>{
+    const db=getSupabase();if(!db)return;let alive=true;
+    const load=async()=>{
+      const {data:{user:current}}=await db.auth.getUser();if(!alive)return;
+      setUser(current?{id:current.id,email:current.email}:null);
+      if(current){const {data}=await db.from("profiles").select("full_name,username,role,account_status").eq("id",current.id).maybeSingle();if(alive)setProfile(data as Profile|null);}else setProfile(null);
     };
     void load();
-    const { data: listener } = db.auth.onAuthStateChange((_event, session) => {
-      if (!alive) return;
-      const next = session?.user;
-      setUser(next ? { id: next.id, email: next.email } : null);
-      if (!next) setProfile(null);
-      else window.setTimeout(() => {
-        void db.from("profiles").select("full_name,username").eq("id", next.id).maybeSingle()
-          .then(({ data }) => { if (alive) setProfile(data); });
-      }, 0);
+    const {data:listener}=db.auth.onAuthStateChange((_event,session)=>{
+      if(!alive)return;const current=session?.user;
+      setUser(current?{id:current.id,email:current.email}:null);
+      if(!current){setProfile(null);return;}
+      window.setTimeout(()=>{void db.from("profiles").select("full_name,username,role,account_status").eq("id",current.id).maybeSingle().then(({data})=>{if(alive)setProfile(data as Profile|null);});},0);
     });
-    return () => { alive = false; listener.subscription.unsubscribe(); };
-  }, []);
-  const label = profile?.full_name || profile?.username || user?.email?.split("@")[0] || "บัญชีของฉัน";
+    return()=>{alive=false;listener.subscription.unsubscribe();};
+  },[]);
+  const label=profile?.full_name||profile?.username||user?.email?.split("@")[0]||"บัญชีของฉัน";
+  const roleLabel=profile?.role==="admin"?"ผู้ดูแลระบบ":profile?.role==="owner"?"เจ้าของหอพัก":"ผู้เช่า";
   return <header className="site-header">
     <Link className="site-brand" href="/">SDF<span>.</span></Link>
-    <nav aria-label="เมนูหลัก">
-      <Link href="/">หน้าแรก</Link><Link href="/dormitories">ค้นหาหอพัก</Link><Link href="/map">แผนที่</Link><Link href="/compare">เปรียบเทียบ</Link><Link href="/reviews">รีวิว</Link>
-    </nav>
+    <nav aria-label="เมนูหลัก"><Link href="/">หน้าแรก</Link><Link href="/dormitories">ค้นหาหอพัก</Link><Link href="/map">แผนที่</Link><Link href="/compare">เปรียบเทียบ</Link><Link href="/reviews">รีวิว</Link></nav>
     <div className="site-actions">
-      <Link className="nav-secondary" href="/favorites">♡ รายการโปรด</Link>
-      <Link className="nav-secondary" href="/owner">ลงประกาศ</Link>
-      {user ? <Link className="nav-account" href="/profile"><span className="nav-avatar">{label.trim().charAt(0).toUpperCase()}</span><span className="nav-account-label">{label}</span><span>⌄</span></Link> : <Link className="nav-login" href="/login">เข้าสู่ระบบ <span>↗</span></Link>}
+      {user?<><Link className="nav-secondary" href="/favorites">♡ รายการโปรด</Link>{(profile?.role==="owner"||profile?.role==="admin")&&<Link className="nav-secondary" href="/owner">จัดการหอพัก</Link>}
+        <Link className="nav-account" href="/profile"><span className="nav-avatar">{label.trim().charAt(0).toUpperCase()}</span><span className="nav-account-stack"><span className="nav-account-label">{label}</span><small>{roleLabel}</small></span><span>⌄</span></Link>
+      </>:<Link className="nav-login" href="/login">เข้าสู่ระบบ <span>↗</span></Link>}
     </div>
   </header>;
 }
