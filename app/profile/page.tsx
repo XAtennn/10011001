@@ -33,7 +33,7 @@ export default function ProfilePage() {
       {error&&<p className="auth-alert auth-error" role="alert">{error}</p>}{message&&<p className="auth-alert auth-success" role="status">{message}</p>}
       <button className="auth-submit" disabled={saving}>{saving?"กำลังบันทึก...":"บันทึกการเปลี่ยนแปลง ↗"}</button>
     </form></section></div>
-    <div className="profile-shortcuts"><Link href="/favorites">♡ รายการโปรด <span>↗</span></Link><Link href="/reviews">✎ รีวิวของฉัน <span>↗</span></Link>{(profile.role==="owner"||profile.role==="admin")&&<Link href="/owner">⌂ จัดการประกาศหอพัก <span>↗</span></Link>}</div>
+    <div className="profile-shortcuts"><Link href="/favorites">♡ รายการโปรด <span>↗</span></Link><Link href="/reviews">✎ รีวิวของฉัน <span>↗</span></Link>{profile.role==="admin"&&<Link href="/admin">⚙ จัดการสมาชิก <span>↗</span></Link>}{(profile.role==="owner"||profile.role==="admin")&&<Link href="/owner">⌂ จัดการประกาศหอพัก <span>↗</span></Link>}</div>
     <section className="profile-content profile-activity"><h2>ประวัติการใช้งานล่าสุด</h2><p className="muted">รายการกิจกรรมที่บันทึกไว้ในบัญชีของคุณ</p>{activity.length===0?<p className="muted">ยังไม่มีประวัติการใช้งานเพิ่มเติม</p>:<ul>{activity.map(item=><li key={item.id}><span>{({login:"เข้าสู่ระบบ",logout:"ออกจากระบบ",profile_updated:"แก้ไขข้อมูลส่วนตัว",favorite_added:"เพิ่มรายการโปรด",favorite_removed:"นำรายการโปรดออก",review_created:"เขียนรีวิว",review_updated:"แก้ไขรีวิว",dormitory_viewed:"ดูรายละเอียดหอพัก",search_performed:"ค้นหาหอพัก",owner_listing_created:"สร้างประกาศหอพัก"} as Record<string,string>)[item.event_type]??item.event_type}</span><time>{new Date(item.created_at).toLocaleString("th-TH")}</time></li>)}</ul>}</section>
   </Frame>;
 }
