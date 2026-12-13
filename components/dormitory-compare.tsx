@@ -23,11 +23,11 @@ export default function DormitoryCompare(){
   {error&&<div className="notice-error">{error}</div>}
   {loading?<div className="empty-panel">กำลังโหลดข้อมูลหอพัก…</div>:rows.length===0?<div className="empty-panel"><div className="symbol">⇄</div><h2>ยังไม่มีหอพักสำหรับเปรียบเทียบ</h2><p>กลับไปหน้าค้นหา แล้วกด “+ เปรียบเทียบ” บนหอพักที่สนใจได้สูงสุด 3 แห่ง</p><Link className="cta" href="/dormitories">เลือกหอพัก ↗</Link></div>:<>
    <div className="compare-topline"><h2>ผลการเปรียบเทียบ <span>{rows.length}/3 แห่ง</span></h2><button type="button" onClick={clear}>ล้างรายการทั้งหมด</button></div>
-   <div className="compare-grid" style={{"--compare-count":rows.length} as React.CSSProperties}>
+   <div className="compare-grid" style={{gridTemplateColumns:`repeat(${rows.length},minmax(0,1fr))`}}>
     {rows.map(d=><article className="compare-card" key={d.id}><div className="compare-card-head"><small>{d.area}</small><button type="button" aria-label={"นำ "+d.name+" ออกจากรายการ"} onClick={()=>remove(d.id)}>×</button></div><h3>{d.name}</h3><p>{d.address}</p><div className="compare-price">฿{fmt(d.monthly_price)}<small>/ เดือน</small>{d.monthly_price===bestPrice&&<span>ราคาต่ำสุดในรายการ</span>}</div><Link href={"/dormitories/"+d.id}>ดูรายละเอียดหอพัก ↗</Link></article>)}
    </div>
-   <div className="compare-matrix"><div className="compare-matrix-row header"><b>เกณฑ์เปรียบเทียบ</b>{rows.map(d=><b key={d.id}>{d.name}</b>)}</div>
-    <div className="compare-matrix-row"><span>ค่าเช่าต่อเดือน</span>{rows.map(d=><strong key={d.id}>฿{fmt(d.monthly_price)}</strong>)}</div>
+   <div className="compare-matrix"><div className="compare-matrix-row header" style={{gridTemplateColumns:`minmax(155px,1.2fr) repeat(${rows.length},minmax(150px,1fr))`}}><b>เกณฑ์เปรียบเทียบ</b>{rows.map(d=><b key={d.id}>{d.name}</b>)}</div>
+    <div className="compare-matrix-row" style={{gridTemplateColumns:`minmax(155px,1.2fr) repeat(${rows.length},minmax(150px,1fr))`}}><span>ค่าเช่าต่อเดือน</span>{rows.map(d=><strong key={d.id}>฿{fmt(d.monthly_price)}</strong>)}</div>
     <div className="compare-matrix-row"><span>ระยะทางถึง {place||"จุดหมาย"}</span>{rows.map(d=>{const row=rows.find(x=>x.id===d.id);return <strong key={d.id}>{fmt(row?.dist)}{row?.dist!=null?" กม.":""}</strong>})}</div>
     <div className="compare-matrix-row"><span>ค่าน้ำต่อหน่วย</span>{rows.map(d=><span key={d.id}>{d.water_rate_per_unit==null?"ยังไม่ระบุ":fmt(d.water_rate_per_unit)+" บาท/หน่วย"}</span>)}</div>
     <div className="compare-matrix-row"><span>ค่าไฟต่อหน่วย</span>{rows.map(d=><span key={d.id}>{d.electricity_rate_per_unit==null?"ยังไม่ระบุ":fmt(d.electricity_rate_per_unit)+" บาท/หน่วย"}</span>)}</div>
@@ -35,7 +35,7 @@ export default function DormitoryCompare(){
     <div className="compare-matrix-row"><span>ค่าบริการไฟ/เดือน</span>{rows.map(d=><span key={d.id}>{d.electricity_fixed_fee==null?"ยังไม่ระบุ":"฿"+fmt(d.electricity_fixed_fee)}</span>)}</div>
     <div className="compare-matrix-row"><span>ค่าน้ำประมาณ/เดือน</span>{rows.map(d=>{const x=rows.find(r=>r.id===d.id);return <strong key={d.id}>{x?.waterCost==null?"กรอกปริมาณน้ำเพื่อคำนวณ":"฿"+fmt(x.waterCost)}</strong>})}</div>
     <div className="compare-matrix-row"><span>ค่าไฟประมาณ/เดือน</span>{rows.map(d=>{const x=rows.find(r=>r.id===d.id);return <strong key={d.id}>{x?.electricCost==null?"กรอกหน่วยไฟเพื่อคำนวณ":"฿"+fmt(x.electricCost)}</strong>})}</div>
-    <div className="compare-matrix-row total"><span>ค่าน้ำ + ค่าไฟประมาณ/เดือน</span>{rows.map(d=>{const x=rows.find(r=>r.id===d.id);return <strong key={d.id}>{x?.total==null?"ข้อมูลไม่ครบ":"฿"+fmt(x.total)}</strong>})}</div>
+    <div className="compare-matrix-row total" style={{gridTemplateColumns:`minmax(155px,1.2fr) repeat(${rows.length},minmax(150px,1fr))`}}><span>ค่าน้ำ + ค่าไฟประมาณ/เดือน</span>{rows.map(d=>{const x=rows.find(r=>r.id===d.id);return <strong key={d.id}>{x?.total==null?"ข้อมูลไม่ครบ":"฿"+fmt(x.total)}</strong>})}</div>
     <div className="compare-matrix-row"><span>หมายเหตุค่าน้ำค่าไฟ</span>{rows.map(d=><span key={d.id}>{d.utility_note||"ไม่มีหมายเหตุ"}</span>)}</div>
     <div className="compare-matrix-row"><span>เบอร์ติดต่อ</span>{rows.map(d=><span key={d.id}>{d.phone||"ยังไม่ระบุ"}</span>)}</div>
    </div>
