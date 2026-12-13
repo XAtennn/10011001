@@ -71,9 +71,9 @@ export function DormitoryBrowser({ dormitories }: { dormitories: UniversityDorm[
           <div className="university-dorm-card-top"><span className="university-dorm-area">{dorm.campus_area}</span><span className="university-dorm-open-hint">ดูโปรไฟล์ ↗</span></div>
           <h2>{dorm.name}</h2>
           <div className="university-dorm-summary">
-            <div><small>โซน</small><strong>{dorm.campus_area.replace("เขตพื้นที่", "").trim()}</strong></div>
-            <div><small>ราคาเริ่มต้น</small><strong>฿{money(dorm.starting_price)} <em>/ คน / เทอม</em></strong></div>
-            <div><small>จำนวนผู้พัก</small><strong>{occupancySummary(dorm.price_options)}</strong></div>
+            <div><small>เขตพื้นที่</small><strong>{dorm.campus_area.replace("เขตพื้นที่", "").trim()}</strong></div>
+            <div><small>อัตราค่าหอพักเริ่มต้น</small><strong>฿{money(dorm.starting_price)} <em>/ คน / เทอม</em></strong></div>
+            <div><small>จำนวนผู้พักต่อห้อง</small><strong>{occupancySummary(dorm.price_options)}</strong></div>
           </div>
           <div className={`university-dorm-hover ${mobilePreview === dorm.id ? "is-open" : ""}`} aria-hidden="true">
             <b>ข้อมูลเบื้องต้น</b>
